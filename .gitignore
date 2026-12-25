@@ -1,2 +1,26 @@
 .mvn/wrapper/maven-wrapper.jar
 
+# Local environment / secrets
+.env
+.env.local
+*.env.local
+.env.docker
+
+# Runtime audio storage (uploads, stems, recordings) — never commit user audio
+storage/*
+!storage/.gitkeep
+
+# IDE files (per-developer)
+.idea/
+*.iml
+.vscode/
+
+# Build output and dependencies
+**/target/
+**/node_modules/
+**/dist/
+**/coverage/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.log
