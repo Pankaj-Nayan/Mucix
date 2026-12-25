@@ -1,9 +1,23 @@
 package com.mucix.mucix_backend.auth.dto;
 
+import com.mucix.mucix_backend.auth.entity.User;
+
+import java.time.Instant;
+
 public class AuthUserResponse {
     private Long id;
     private String displayName;
     private String email;
+    private Instant createdAt;
+
+    public static AuthUserResponse from(User user) {
+        AuthUserResponse response = new AuthUserResponse();
+        response.setId(user.getId());
+        response.setDisplayName(user.getDisplayName());
+        response.setEmail(user.getEmail());
+        response.setCreatedAt(user.getCreatedAt());
+        return response;
+    }
 
     public Long getId() {
         return id;
@@ -27,5 +41,13 @@ public class AuthUserResponse {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
     }
 }
